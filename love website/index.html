@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8f1">
+  <title>A little love, for Abigael</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="login-gate" id="login-gate">
+    <div class="login-card">
+      <span class="login-heart" aria-hidden="true">♡</span>
+      <p class="eyebrow">A little secret, just for us</p>
+      <h1>For Abigael</h1>
+      <p class="login-copy">Enter our special password to open your little corner of the world.</p>
+      <form id="login-form" class="login-form">
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" placeholder="Our secret password" autocomplete="current-password" required autofocus>
+        <button class="button button-primary" type="submit">Open our website ♡</button>
+        <p class="login-error" id="login-error" role="alert" hidden>That password isn't quite right. Try again, my love.</p>
+      </form>
+    </div>
+  </main>
+
+  <div id="site-shell" hidden>
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="A little love, home">♡ <span>for Abigael</span></a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <a href="#our-story">Our story</a>
+      <a href="#quiz">Our quiz</a>
+      <a href="#songs">Our songs</a>
+      <a href="#little-things">Little things</a>
+      <a href="#memories">Memories</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">A little corner of the internet, just for you</p>
+        <h1>Hi, Abigael.<br><em>You make life lovely.</em></h1>
+        <p class="hero-intro">A collection of the little things I love, the memories I keep, and all the moments still waiting for us.</p>
+        <a class="button button-primary" href="#our-story">Wander through <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="sun"></span>
+        <span class="flower flower-one">✿</span>
+        <span class="flower flower-two">✿</span>
+        <span class="hero-heart">♡</span>
+        <span class="art-caption">my favorite<br>kind of magic</span>
+      </div>
+    </section>
+
+    <section class="story section-wrap" id="our-story">
+      <div class="section-heading">
+        <p class="eyebrow">Just between us</p>
+        <h2>A small surprise <span>for you</span></h2>
+        <p>Because you deserve a reminder, on ordinary days and extra-special ones.</p>
+      </div>
+      <div class="surprise-card">
+        <span class="card-flower" aria-hidden="true">✿</span>
+        <p class="surprise-prompt">Psst... there's something I want you to know.</p>
+        <button class="button button-primary" id="surprise-button" type="button" aria-expanded="false" aria-controls="love-note">Open your little surprise</button>
+        <p class="love-note" id="love-note" hidden></p>
+      </div>
+    </section>
+
+    <section class="quiz-section section-wrap" id="quiz">
+      <div class="section-heading">
+        <p class="eyebrow">A very important test</p>
+        <h2>How well do you <span>know us?</span></h2>
+        <p>Three questions, no pressure. Your reward is my undying admiration (and a kiss).</p>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-progress" id="quiz-progress" aria-live="polite"></div>
+        <div id="quiz-content"></div>
+        <button class="button button-primary" id="quiz-next" type="button" disabled>Choose an answer</button>
+        <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="quote-section section-wrap" aria-labelledby="quote-title">
+      <p class="eyebrow">A thought to keep</p>
+      <h2 id="quote-title" class="visually-hidden">Love quote</h2>
+      <blockquote id="quote-text"></blockquote>
+      <button class="text-button" id="quote-next" type="button">Another little thought ↗</button>
+    </section>
+
+    <section class="songs-section section-wrap" id="songs">
+      <div class="section-heading">
+        <p class="eyebrow">A soundtrack for us</p>
+        <h2>Our favorite <span>songs</span></h2>
+        <p>Press play on a favorite, or add songs from your device.</p>
+      </div>
+      <div class="paper-card music-card">
+        <div class="card-heading">
+          <span class="icon-bubble" aria-hidden="true">♫</span>
+          <div><h3>Little love playlist</h3><p>Your songs play right here in the browser.</p></div>
+        </div>
+        <audio id="audio-player" controls preload="metadata" aria-label="Music player">Your browser does not support audio playback.</audio>
+        <p class="track-status" id="track-status" aria-live="polite">Choose a song to start listening.</p>
+        <ol class="playlist" id="playlist" aria-label="Playlist"></ol>
+        <label class="upload-button button button-outline" for="music-input">＋ Choose songs from this device</label>
+        <input id="music-input" class="visually-hidden" type="file" accept="audio/*" multiple>
+        <p class="music-sharing-note">Songs selected here are temporary to this browser. To share the playlist with other browsers on this computer, put song files in a <code>music</code> folder beside <code>index.html</code>, then add them to <code>MUSIC_TRACKS</code> in <code>script.js</code>.</p>
+        <div class="streaming-divider">
+          <p class="eyebrow">Choose your music app</p>
+          <h3>Find a song you love</h3>
+          <p class="streaming-intro">Open Spotify or Apple Music and choose a song there. This website stays open in its tab.</p>
+          <div class="music-app-grid">
+            <button class="music-app-tile" id="spotify-app" type="button" aria-label="Open Spotify">
+              <span class="music-app-icon spotify-app-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <circle cx="12" cy="12" r="12" fill="#1db954"></circle>
+                  <path d="M5.5 8.5c4.6-1.3 10.4-.8 14.3 1.4M6.5 12c4-.9 8.3-.4 11.8 1.3M7.5 15.4c3-.7 6.3-.3 9 1.1" fill="none" stroke="#101010" stroke-width="1.6" stroke-linecap="round"></path>
+                </svg>
+              </span>
+              <span class="music-app-copy"><strong>Spotify</strong><small>Open music app</small></span>
+              <span class="music-app-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="music-app-tile" id="apple-music-app" type="button" aria-label="Open Apple Music">
+              <span class="music-app-icon apple-music-app-icon" aria-hidden="true">♫</span>
+              <span class="music-app-copy"><strong>Apple Music</strong><small>Open music app</small></span>
+              <span class="music-app-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="little-things section-wrap" id="little-things">
+      <div class="section-heading">
+        <p class="eyebrow">For a rainy day (or any day)</p>
+        <h2>Our little <span>list of lovely</span></h2>
+      </div>
+      <div class="little-grid">
+        <article class="paper-card notes-card">
+          <div class="card-heading">
+            <span class="icon-bubble" aria-hidden="true">✎</span>
+            <div><h3>Leave a little note</h3><p>Something sweet, silly, or simply true.</p></div>
+          </div>
+          <form id="note-form" class="entry-form">
+            <label class="visually-hidden" for="note-input">Write a little note</label>
+            <textarea id="note-input" maxlength="400" placeholder="I love the way you..." required></textarea>
+            <button class="button button-small" type="submit">Save this note</button>
+          </form>
+          <ul class="saved-list" id="notes-list" aria-live="polite"></ul>
+        </article>
+        <article class="paper-card date-card">
+          <div class="card-heading">
+            <span class="icon-bubble" aria-hidden="true">☼</span>
+            <div><h3>A date for two</h3><p>Pick a little adventure for us.</p></div>
+          </div>
+          <label class="visually-hidden" for="date-select">Choose a date idea</label>
+          <select id="date-select"></select>
+          <div class="date-actions">
+            <button class="button button-small button-outline" id="date-show" type="button">Show our idea</button>
+            <button class="button button-small" id="date-surprise" type="button">Surprise us ✨</button>
+          </div>
+          <p class="date-result" id="date-result" aria-live="polite">A lovely plan is just a click away.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="gallery-section section-wrap" id="gallery">
+      <div class="section-heading">
+        <p class="eyebrow">Little snapshots, big feelings</p>
+        <h2>Our photo <span>album</span></h2>
+        <p>Add a photo from your device. It stays saved in this browser.</p>
+      </div>
+      <label class="upload-button button button-outline" for="photo-input">＋ Add our photos</label>
+      <input id="photo-input" class="visually-hidden" type="file" accept="image/*" multiple>
+      <p class="storage-hint">Tip: smaller photos work best with browser storage.</p>
+      <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="memories-section section-wrap" id="memories">
+      <div class="memory-intro">
+        <p class="eyebrow">Tucked away for later</p>
+        <h2>Our memory <span>capsule</span></h2>
+        <p>Save a moment you never want to forget. We can come back to it anytime.</p>
+        <div class="memory-doodle" aria-hidden="true">♡</div>
+      </div>
+      <div class="paper-card memory-card">
+        <form id="memory-form" class="entry-form">
+          <label for="memory-input">A moment worth keeping</label>
+          <textarea id="memory-input" maxlength="500" placeholder="That time we..." required></textarea>
+          <button class="button button-primary" type="submit">Tuck it away</button>
+        </form>
+        <ul class="saved-list memory-list" id="memories-list" aria-live="polite"></ul>
+      </div>
+    </section>
+
+    <section class="closing-note section-wrap">
+      <p>Here's to all the little things, Abigael.</p>
+      <span aria-hidden="true">♡</span>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with lots of love <span aria-hidden="true">♡</span> and a little help from a keyboard.</p>
+  </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
